@@ -550,7 +550,8 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 (function(){
   function kodla(){
     const d={};
-    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); d[k]=localStorage.getItem(k); }
+    const HARIC=['mp_profiller','mp_cocuk_ad','mp_yas','mp_yas_filtre']; // çocuk adı/profil/yaş buluta ve yedeğe girmez
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(HARIC.includes(k))continue; d[k]=localStorage.getItem(k); }
     return 'MASALPARK1.'+btoa(unescape(encodeURIComponent(JSON.stringify(d))));
   }
   document.getElementById('yedekAl').addEventListener('click',async e=>{
